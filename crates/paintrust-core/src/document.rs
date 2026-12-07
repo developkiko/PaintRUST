@@ -277,6 +277,37 @@ impl Document {
         true
     }
 
+    /// Сливает слой `index` с лежащим под ним: пиксели слоя накладываются прямо на
+    /// пиксели нижнего слоя, после чего верхний слой удаляется — независимо от
+    /// видимости обоих (`MergeLayerDownFunction`).
+    ///
+    /// Возвращает `false` для нижнего слоя и для индексов вне диапазона; тогда
+    /// документ не меняется.
+    pub fn merge_layer_down(&mut self, index: usize) -> bool {
+        let Some(bottom) = index.checked_sub(1) else {
+            return false;
+        };
+        if index >= self.layers.len() {
+            return false;
+        }
+        let bounds = self.bounds();
+        let (below, top) = self.layers.split_at_mut(index);
+        top[0].render(bounds, &mut below[bottom].surface);
+        self.layers.remove(index);
+        true
+    }
+
+    /// Новый документ с одним слоем «Background» — наложенными друг на друга
+    /// пикселями этого документа (`Document.Flatten`).
+    #[must_use]
+    pub fn flattened(&self) -> Document {
+        let mut document = Document::new(self.width, self.height);
+        document.layers_mut()[0]
+            .surface_mut()
+            .clone_from(&self.compose());
+        document
+    }
+
     /// Изображение документа: все видимые слои, наложенные друг на друга.
     #[must_use]
     pub fn compose(&self) -> SurfaceBgra {
@@ -440,6 +471,52 @@ mod tests {
         assert_eq!(document.layer(0).map(Layer::name), Some("Top"));
         assert!(document.layer(1).is_none());
         assert_eq!(document.layer_mut(0).map(|layer| layer.name()), Some("Top"));
+    }
+
+    #[test]
+    fn merge_layer_down_composites_onto_the_layer_below() {
+        let mut document = Document::new(2, 1);
+        document.layers_mut()[0].surface_mut()[(1, 0)] = ColorBgra::ZERO;
+        document.add_layer(Layer::new("Middle", 2, 1, HALF_BLUE));
+        document.add_layer(Layer::new("Top", 2, 1, RED));
+        document.layers_mut()[2].set_visible(false);
+
+        assert!(
+            !document.merge_layer_down(0),
+            "нижний слой сливать не с чем"
+        );
+        assert!(!document.merge_layer_down(5));
+        assert_eq!(document.layers().len(), 3);
+        assert!(document.merge_layer_down(2));
+
+        // Видимость слоя при слиянии не учитывается.
+        assert_eq!(document.layers().len(), 2);
+        assert_eq!(document.layers()[1].name(), "Middle");
+        assert_eq!(document.layers()[1].surface().pixels(), &[RED, RED]);
+        assert_eq!(
+            document.layers()[0].surface()[(1, 0)],
+            ColorBgra::ZERO,
+            "нижний слой не затронут"
+        );
+
+        assert!(document.merge_layer_down(1));
+        assert_eq!(document.layers().len(), 1);
+        assert_eq!(document.layers()[0].surface().pixels(), &[RED; 2]);
+    }
+
+    #[test]
+    fn flattened_document_is_a_single_background_layer() {
+        let mut document = Document::new(2, 1);
+        document.add_layer(Layer::new("Blue", 2, 1, HALF_BLUE));
+        let flattened = document.flattened();
+        assert_eq!(flattened.size(), (2, 1));
+        assert_eq!(flattened.layers().len(), 1);
+        assert_eq!(flattened.layers()[0].name(), "Background");
+        assert_eq!(
+            flattened.layers()[0].surface().pixels(),
+            document.compose().pixels()
+        );
+        assert_eq!(document.layers().len(), 2, "исходный документ не меняется");
     }
 
     #[test]
