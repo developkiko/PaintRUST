@@ -412,16 +412,16 @@ mod tests {
     }
 
     #[test]
-    fn fully_transparent_gives_transparent_black() {
+    fn fully_transparent_gives_zero() {
         for mode in BlendMode::ALL {
             assert_eq!(
                 BlendOp::new(mode).apply(ColorBgra::TRANSPARENT, ColorBgra::TRANSPARENT),
-                ColorBgra::TRANSPARENT
+                ColorBgra::ZERO
             );
-            // Прозрачный пиксель с цветом тоже даёт прозрачный чёрный: цвет теряется.
+            // Прозрачный пиксель с цветом тоже даёт ноль: цвет теряется.
             assert_eq!(
                 BlendOp::new(mode).apply(rgba(1, 2, 3, 0), rgba(4, 5, 6, 0)),
-                ColorBgra::TRANSPARENT
+                ColorBgra::ZERO
             );
         }
     }
@@ -583,9 +583,9 @@ mod tests {
                         let result = BlendOp::new(mode).apply(dst, src);
                         let expected_alpha = scale_byte(dst_a, 255 - src_a) + src_a;
                         assert_eq!(result.a, expected_alpha, "{mode:?} {dst_a} {src_a}");
-                        // Прозрачный результат — прозрачный чёрный.
+                        // Нулевая альфа результата — нулевые байты.
                         if expected_alpha == 0 {
-                            assert_eq!(result, ColorBgra::TRANSPARENT, "{mode:?}");
+                            assert_eq!(result, ColorBgra::ZERO, "{mode:?}");
                         }
                     }
                 }

@@ -27,8 +27,16 @@ pub struct ColorBgra {
 }
 
 impl ColorBgra {
-    /// Полностью прозрачный чёрный.
-    pub const TRANSPARENT: ColorBgra = ColorBgra::from_u32(0);
+    /// Полностью прозрачный белый, `0x00FFFFFF` — как `System.Drawing.Color.Transparent`.
+    ///
+    /// Это значение оригинал возвращает там, где «цвета нет»: у полностью прозрачного
+    /// пикселя цвет не определён, и оригинал выбирает белый.
+    pub const TRANSPARENT: ColorBgra = ColorBgra::from_bgra(255, 255, 255, 0);
+    /// Нулевые байты: полностью прозрачный чёрный, `0x00000000`.
+    ///
+    /// Так обозначается «пустой» результат в формулах наложения: при нулевой альфе
+    /// результата оригинал обнуляет и цвет.
+    pub const ZERO: ColorBgra = ColorBgra::from_u32(0);
     /// Чёрный, непрозрачный.
     pub const BLACK: ColorBgra = ColorBgra::from_bgr(0, 0, 0);
     /// Белый, непрозрачный.
@@ -252,14 +260,16 @@ impl ColorBgra {
             });
         }
         if colors.is_empty() {
-            return Ok(ColorBgra::from_u32(0));
+            return Ok(ColorBgra::ZERO);
         }
 
         let mut wsum: i64 = 0;
         let mut asum: i64 = 0;
         for (color, weight) in colors.iter().zip(weights) {
             wsum += i64::from(*weight);
-            asum += i64::from(color.a) * i64::from(*weight);
+            // В оригинале byte * uint вычисляется в uint и переполняется по модулю 2^32
+            // (проверено на коде оригинала). При больших весах это меняет результат.
+            asum += i64::from(u32::from(color.a).wrapping_mul(*weight));
         }
 
         if wsum == 0 {
@@ -269,7 +279,7 @@ impl ColorBgra {
         let a = ((asum + (wsum >> 1)) / wsum) as u32;
 
         if a == 0 {
-            return Ok(ColorBgra::from_u32(0));
+            return Ok(ColorBgra::ZERO);
         }
 
         let (mut b, mut g, mut r) = (0i64, 0i64, 0i64);
@@ -280,11 +290,13 @@ impl ColorBgra {
             r += aw * i64::from(color.r);
         }
 
-        Ok(ColorBgra::from_bgra(
-            (b / asum) as u8,
-            (g / asum) as u8,
-            (r / asum) as u8,
-            a as u8,
+        // Оригинал складывает каналы как uint без контроля переполнения: канал, не
+        // уместившийся в байт, переносится в соседние.
+        let (b, g, r) = ((b / asum) as u32, (g / asum) as u32, (r / asum) as u32);
+        Ok(ColorBgra::from_u32(
+            b.wrapping_add(g << 8)
+                .wrapping_add(r << 16)
+                .wrapping_add(a << 24),
         ))
     }
 
@@ -320,10 +332,11 @@ impl ColorBgra {
 
         let (mut b, mut g, mut r) = (0.0, 0.0, 0.0);
         for (color, weight) in colors.iter().zip(weights) {
-            let aw = f64::from(color.a) * weight;
-            b += aw * f64::from(color.b);
-            g += aw * f64::from(color.g);
-            r += aw * f64::from(color.r);
+            // Порядок умножения как в оригинале: (a·канал)·вес. Произведение байтов точно,
+            // поэтому округляется один раз; другой порядок дал бы расхождение в младшем бите.
+            b += f64::from(color.a) * f64::from(color.b) * weight;
+            g += f64::from(color.a) * f64::from(color.g) * weight;
+            r += f64::from(color.a) * f64::from(color.r) * weight;
         }
 
         Ok(ColorBgra::from_bgra(
@@ -568,6 +581,30 @@ mod tests {
         assert_eq!(
             ColorBgra::blend_colors_wfp(&[], &[]).unwrap(),
             ColorBgra::TRANSPARENT
+        );
+    }
+
+    #[test]
+    fn constants_match_the_original() {
+        // Значения сняты с оригинала (verify/units/color-bgra, случаи BlendEqual и
+        // BlendColorsWFP с пустым набором).
+        assert_eq!(ColorBgra::TRANSPARENT.to_u32(), 0x00ff_ffff);
+        assert_eq!(ColorBgra::ZERO.to_u32(), 0);
+        assert_eq!(ColorBgra::default(), ColorBgra::ZERO);
+    }
+
+    #[test]
+    fn integer_weights_overflow_like_the_original() {
+        // Случай из записи оригинала: byte * uint в C# переполняется по модулю 2^32,
+        // поэтому 127·2147483647 превращается в 2147483521, альфа выходит равной 1,
+        // каналы — 32385, и при упаковке каналы переносятся друг в друга.
+        let colors = [
+            ColorBgra::from_u32(0x7fff_ffff),
+            ColorBgra::from_u32(0x0000_002a),
+        ];
+        assert_eq!(
+            ColorBgra::blend_colors_waip(&colors, &[2_147_483_647, 1]).unwrap(),
+            ColorBgra::from_u32(0x7fff_ff81)
         );
     }
 

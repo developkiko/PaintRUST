@@ -1,0 +1,545 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\WORK\\1---ИДЕИ\\PaintRUST\\verify\\upstream",
+  "unit": "Adapters/ColorBgraOps.cs",
+  "language": "csharp",
+  "kind": "ffi",
+  "crate_name": "color-bgra",
+  "exports": [
+    {
+      "name": "BgraToUInt32",
+      "file": "Adapters/ColorBgraOps.cs",
+      "line": 18,
+      "params": [
+        {
+          "name": "b",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte"
+        },
+        {
+          "name": "g",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte"
+        },
+        {
+          "name": "r",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte"
+        },
+        {
+          "name": "a",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.ColorBgraOps.BgraToUInt32(byte b, byte g, byte r, byte a)"
+    },
+    {
+      "name": "FromBgraClampedInt32",
+      "file": "Adapters/ColorBgraOps.cs",
+      "line": 23,
+      "params": [
+        {
+          "name": "b",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "g",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "r",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "a",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.ColorBgraOps.FromBgraClampedInt32(int b, int g, int r, int a)"
+    },
+    {
+      "name": "FromBgraClampedSingle",
+      "file": "Adapters/ColorBgraOps.cs",
+      "line": 28,
+      "params": [
+        {
+          "name": "b",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "g",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "r",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        },
+        {
+          "name": "a",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.ColorBgraOps.FromBgraClampedSingle(float b, float g, float r, float a)"
+    },
+    {
+      "name": "FromOpaqueInt32",
+      "file": "Adapters/ColorBgraOps.cs",
+      "line": 34,
+      "params": [
+        {
+          "name": "bgr",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.ColorBgraOps.FromOpaqueInt32(int bgr)"
+    },
+    {
+      "name": "ToOpaqueInt32",
+      "file": "Adapters/ColorBgraOps.cs",
+      "line": 40,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "PaintDotNet.Upstream.ColorBgraOps.ToOpaqueInt32(uint value)"
+    },
+    {
+      "name": "NewAlpha",
+      "file": "Adapters/ColorBgraOps.cs",
+      "line": 45,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "newA",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.ColorBgraOps.NewAlpha(uint value, byte newA)"
+    },
+    {
+      "name": "GetIntensity",
+      "file": "Adapters/ColorBgraOps.cs",
+      "line": 50,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "double",
+      "prototype": "PaintDotNet.Upstream.ColorBgraOps.GetIntensity(uint value)"
+    },
+    {
+      "name": "GetIntensityByte",
+      "file": "Adapters/ColorBgraOps.cs",
+      "line": 55,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "byte",
+      "prototype": "PaintDotNet.Upstream.ColorBgraOps.GetIntensityByte(uint value)"
+    },
+    {
+      "name": "GetMaxColorChannelValue",
+      "file": "Adapters/ColorBgraOps.cs",
+      "line": 60,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "byte",
+      "prototype": "PaintDotNet.Upstream.ColorBgraOps.GetMaxColorChannelValue(uint value)"
+    },
+    {
+      "name": "GetAverageColorChannelValue",
+      "file": "Adapters/ColorBgraOps.cs",
+      "line": 65,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "byte",
+      "prototype": "PaintDotNet.Upstream.ColorBgraOps.GetAverageColorChannelValue(uint value)"
+    },
+    {
+      "name": "BlendWithAlpha",
+      "file": "Adapters/ColorBgraOps.cs",
+      "line": 71,
+      "params": [
+        {
+          "name": "ca",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "cb",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "cbAlpha",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.ColorBgraOps.BlendWithAlpha(uint ca, uint cb, byte cbAlpha)"
+    },
+    {
+      "name": "LerpSingle",
+      "file": "Adapters/ColorBgraOps.cs",
+      "line": 76,
+      "params": [
+        {
+          "name": "from",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "to",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "frac",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "float"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.ColorBgraOps.LerpSingle(uint from, uint to, float frac)"
+    },
+    {
+      "name": "LerpDouble",
+      "file": "Adapters/ColorBgraOps.cs",
+      "line": 81,
+      "params": [
+        {
+          "name": "from",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "to",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "frac",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false,
+          "native_type": "double"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.ColorBgraOps.LerpDouble(uint from, uint to, double frac)"
+    },
+    {
+      "name": "BlendColors4W16IP",
+      "file": "Adapters/ColorBgraOps.cs",
+      "line": 86,
+      "params": [
+        {
+          "name": "c1",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "w1",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "c2",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "w2",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "c3",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "w3",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "c4",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "w4",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.ColorBgraOps.BlendColors4W16IP(uint c1, uint w1, uint c2, uint w2, uint c3, uint w3, uint c4, uint w4)"
+    },
+    {
+      "name": "BlendColorsWAIP",
+      "file": "Adapters/ColorBgraOps.cs",
+      "line": 93,
+      "params": [
+        {
+          "name": "colors",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint[]"
+        },
+        {
+          "name": "weights",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint[]"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.ColorBgraOps.BlendColorsWAIP(uint[] colors, uint[] weights)"
+    },
+    {
+      "name": "BlendColorsWFP",
+      "file": "Adapters/ColorBgraOps.cs",
+      "line": 99,
+      "params": [
+        {
+          "name": "colors",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint[]"
+        },
+        {
+          "name": "weights",
+          "ts_type": "number[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "double[]"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.ColorBgraOps.BlendColorsWFP(uint[] colors, double[] weights)"
+    },
+    {
+      "name": "BlendEqual",
+      "file": "Adapters/ColorBgraOps.cs",
+      "line": 105,
+      "params": [
+        {
+          "name": "colors",
+          "ts_type": "int[]",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint[]"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.ColorBgraOps.BlendEqual(uint[] colors)"
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

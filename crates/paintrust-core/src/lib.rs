@@ -21,7 +21,8 @@ pub use surface::{Mask, Surface, SurfaceBgra};
 /// Ошибка в аргументах функции работы с цветом.
 ///
 /// Каждому варианту соответствует исключение, которое в той же ситуации бросает
-/// paint.net; текст [`std::error::Error::source`] построен как имя этого исключения.
+/// paint.net; [`CoreError::exception_name`] даёт имя этого исключения, а текст
+/// [`std::fmt::Display`] совпадает с сообщением оригинала.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum CoreError {
@@ -54,19 +55,18 @@ impl CoreError {
 }
 
 impl std::fmt::Display for CoreError {
+    /// Сообщения совпадают с теми, что бросает paint.net (записаны `rust-anything record`).
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            CoreError::OpaqueValueOutOfRange(value) => {
-                write!(f, "bgr must be in the range [0, 0xffffff], got {value:#x}")
+            CoreError::OpaqueValueOutOfRange(_) => {
+                write!(f, "must be in the range [0, 0xffffff] (Parameter 'bgr')")
             }
-            CoreError::AlphaNotOpaque(alpha) => {
-                write!(f, "alpha value must be 255 for this to work, got {alpha}")
+            CoreError::AlphaNotOpaque(_) => {
+                write!(f, "Alpha value must be 255 for this to work")
             }
-            CoreError::LengthMismatch { colors, weights } => {
-                write!(f, "c.Length != w.Length ({colors} != {weights})")
-            }
-            CoreError::ZeroWeightSum => write!(f, "the sum of the weights is zero"),
-            CoreError::InvalidHexString => write!(f, "not a hexadecimal 32-bit number"),
+            CoreError::LengthMismatch { .. } => write!(f, "c.Length != w.Length"),
+            CoreError::ZeroWeightSum => write!(f, "Attempted to divide by zero."),
+            CoreError::InvalidHexString => write!(f, "The input is not a valid Base-16 string"),
         }
     }
 }

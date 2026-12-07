@@ -67,7 +67,8 @@ namespace PaintDotNet.Upstream
             return Unpack(value).GetAverageColorChannelValue();
         }
 
-        public static uint Blend(uint ca, uint cb, byte cbAlpha)
+        // ColorBgra.Blend(ca, cb, cbAlpha): цвет cb берётся с альфой cbAlpha вместо собственной.
+        public static uint BlendWithAlpha(uint ca, uint cb, byte cbAlpha)
         {
             return ColorBgra.Blend(Unpack(ca), Unpack(cb), cbAlpha).Bgra;
         }
@@ -100,7 +101,8 @@ namespace PaintDotNet.Upstream
             return ColorBgra.BlendColorsWFP(UnpackAll(colors), weights).Bgra;
         }
 
-        public static uint Blend(uint[] colors)
+        // ColorBgra.Blend(colors): равные веса.
+        public static uint BlendEqual(uint[] colors)
         {
             return ColorBgra.Blend(UnpackAll(colors)).Bgra;
         }
