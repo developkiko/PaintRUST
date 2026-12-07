@@ -9,6 +9,10 @@
 # rust-anything: общие артефакты сборки портов
 **/rust-anything/target/
 
+# Сборки .NET
+**/bin/
+**/obj/
+
 # Редакторы и ОС
 .vs/
 .vscode/

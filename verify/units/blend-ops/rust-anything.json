@@ -1,0 +1,895 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\WORK\\1---ИДЕИ\\PaintRUST\\verify\\upstream",
+  "unit": "Adapters/BlendOps.cs",
+  "language": "csharp",
+  "kind": "ffi",
+  "crate_name": "blend-ops",
+  "exports": [
+    {
+      "name": "Normal",
+      "file": "Adapters/BlendOps.cs",
+      "line": 275,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.Normal(uint lhsValue, uint rhsValue)"
+    },
+    {
+      "name": "NormalWithOpacity",
+      "file": "Adapters/BlendOps.cs",
+      "line": 324,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "opacity",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.NormalWithOpacity(uint lhsValue, uint rhsValue, byte opacity)"
+    },
+    {
+      "name": "Multiply",
+      "file": "Adapters/BlendOps.cs",
+      "line": 383,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.Multiply(uint lhsValue, uint rhsValue)"
+    },
+    {
+      "name": "MultiplyWithOpacity",
+      "file": "Adapters/BlendOps.cs",
+      "line": 438,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "opacity",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.MultiplyWithOpacity(uint lhsValue, uint rhsValue, byte opacity)"
+    },
+    {
+      "name": "Additive",
+      "file": "Adapters/BlendOps.cs",
+      "line": 503,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.Additive(uint lhsValue, uint rhsValue)"
+    },
+    {
+      "name": "AdditiveWithOpacity",
+      "file": "Adapters/BlendOps.cs",
+      "line": 552,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "opacity",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.AdditiveWithOpacity(uint lhsValue, uint rhsValue, byte opacity)"
+    },
+    {
+      "name": "ColorBurn",
+      "file": "Adapters/BlendOps.cs",
+      "line": 611,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.ColorBurn(uint lhsValue, uint rhsValue)"
+    },
+    {
+      "name": "ColorBurnWithOpacity",
+      "file": "Adapters/BlendOps.cs",
+      "line": 684,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "opacity",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.ColorBurnWithOpacity(uint lhsValue, uint rhsValue, byte opacity)"
+    },
+    {
+      "name": "ColorDodge",
+      "file": "Adapters/BlendOps.cs",
+      "line": 767,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.ColorDodge(uint lhsValue, uint rhsValue)"
+    },
+    {
+      "name": "ColorDodgeWithOpacity",
+      "file": "Adapters/BlendOps.cs",
+      "line": 837,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "opacity",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.ColorDodgeWithOpacity(uint lhsValue, uint rhsValue, byte opacity)"
+    },
+    {
+      "name": "Reflect",
+      "file": "Adapters/BlendOps.cs",
+      "line": 917,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.Reflect(uint lhsValue, uint rhsValue)"
+    },
+    {
+      "name": "ReflectWithOpacity",
+      "file": "Adapters/BlendOps.cs",
+      "line": 987,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "opacity",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.ReflectWithOpacity(uint lhsValue, uint rhsValue, byte opacity)"
+    },
+    {
+      "name": "Glow",
+      "file": "Adapters/BlendOps.cs",
+      "line": 1067,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.Glow(uint lhsValue, uint rhsValue)"
+    },
+    {
+      "name": "GlowWithOpacity",
+      "file": "Adapters/BlendOps.cs",
+      "line": 1137,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "opacity",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.GlowWithOpacity(uint lhsValue, uint rhsValue, byte opacity)"
+    },
+    {
+      "name": "Overlay",
+      "file": "Adapters/BlendOps.cs",
+      "line": 1217,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.Overlay(uint lhsValue, uint rhsValue)"
+    },
+    {
+      "name": "OverlayWithOpacity",
+      "file": "Adapters/BlendOps.cs",
+      "line": 1284,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "opacity",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.OverlayWithOpacity(uint lhsValue, uint rhsValue, byte opacity)"
+    },
+    {
+      "name": "Difference",
+      "file": "Adapters/BlendOps.cs",
+      "line": 1361,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.Difference(uint lhsValue, uint rhsValue)"
+    },
+    {
+      "name": "DifferenceWithOpacity",
+      "file": "Adapters/BlendOps.cs",
+      "line": 1410,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "opacity",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.DifferenceWithOpacity(uint lhsValue, uint rhsValue, byte opacity)"
+    },
+    {
+      "name": "Negation",
+      "file": "Adapters/BlendOps.cs",
+      "line": 1469,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.Negation(uint lhsValue, uint rhsValue)"
+    },
+    {
+      "name": "NegationWithOpacity",
+      "file": "Adapters/BlendOps.cs",
+      "line": 1518,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "opacity",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.NegationWithOpacity(uint lhsValue, uint rhsValue, byte opacity)"
+    },
+    {
+      "name": "Lighten",
+      "file": "Adapters/BlendOps.cs",
+      "line": 1577,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.Lighten(uint lhsValue, uint rhsValue)"
+    },
+    {
+      "name": "LightenWithOpacity",
+      "file": "Adapters/BlendOps.cs",
+      "line": 1626,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "opacity",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.LightenWithOpacity(uint lhsValue, uint rhsValue, byte opacity)"
+    },
+    {
+      "name": "Darken",
+      "file": "Adapters/BlendOps.cs",
+      "line": 1685,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.Darken(uint lhsValue, uint rhsValue)"
+    },
+    {
+      "name": "DarkenWithOpacity",
+      "file": "Adapters/BlendOps.cs",
+      "line": 1734,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "opacity",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.DarkenWithOpacity(uint lhsValue, uint rhsValue, byte opacity)"
+    },
+    {
+      "name": "Screen",
+      "file": "Adapters/BlendOps.cs",
+      "line": 1793,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.Screen(uint lhsValue, uint rhsValue)"
+    },
+    {
+      "name": "ScreenWithOpacity",
+      "file": "Adapters/BlendOps.cs",
+      "line": 1851,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "opacity",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.ScreenWithOpacity(uint lhsValue, uint rhsValue, byte opacity)"
+    },
+    {
+      "name": "Xor",
+      "file": "Adapters/BlendOps.cs",
+      "line": 1919,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.Xor(uint lhsValue, uint rhsValue)"
+    },
+    {
+      "name": "XorWithOpacity",
+      "file": "Adapters/BlendOps.cs",
+      "line": 1968,
+      "params": [
+        {
+          "name": "lhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "rhsValue",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "uint"
+        },
+        {
+          "name": "opacity",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "byte"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "uint",
+      "prototype": "PaintDotNet.Upstream.BlendOps.XorWithOpacity(uint lhsValue, uint rhsValue, byte opacity)"
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "scaffold"
+}

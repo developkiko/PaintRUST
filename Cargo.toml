@@ -1,6 +1,8 @@
 [workspace]
 resolver = "3"
 members = ["crates/paintrust-core"]
+# Крейты-мосты rust-anything в verify/units собирает сам rust-anything.
+exclude = ["verify"]
 
 [workspace.package]
 version = "0.0.1"
