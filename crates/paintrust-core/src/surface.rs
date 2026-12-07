@@ -57,6 +57,7 @@ impl std::error::Error for SurfaceError {}
 ///
 /// Пиксель `(x, y)` хранится в `pixels()[y · width + x]`. Начало координат — левый
 /// верхний угол, `x` растёт вправо, `y` вниз.
+#[derive(PartialEq, Eq)]
 pub struct Surface<T> {
     width: i32,
     height: i32,

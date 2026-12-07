@@ -9,13 +9,17 @@
 
 pub mod blend;
 pub mod color;
+pub mod document;
 pub mod geometry;
+pub mod history;
 pub mod surface;
 pub mod util;
 
 pub use blend::{BlendMode, BlendOp, CompositionOp};
 pub use color::ColorBgra;
+pub use document::{Document, Layer};
 pub use geometry::RectInt;
+pub use history::{History, Memento, Restore};
 pub use surface::{Mask, Surface, SurfaceBgra};
 
 /// Ошибка в аргументах функции работы с цветом.
