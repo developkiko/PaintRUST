@@ -15,6 +15,7 @@ use crate::surface::SurfaceBgra;
 ///
 /// Пиксели хранятся в прямом альфа-канале; [`Layer::opacity`] и [`Layer::blend_mode`]
 /// задают, как слой накладывается на нижние.
+#[derive(Clone)]
 pub struct Layer {
     name: String,
     visible: bool,
@@ -156,6 +157,7 @@ impl Layer {
 }
 
 /// Документ: изображение из слоёв, от нижнего к верхнему.
+#[derive(Clone)]
 pub struct Document {
     width: i32,
     height: i32,
@@ -245,6 +247,13 @@ impl Document {
     /// Добавляет слой поверх остальных.
     pub fn add_layer(&mut self, layer: Layer) {
         self.layers.push(layer);
+    }
+
+    /// Вставляет слой на позицию `index`: 0 — под всеми, сверх длины списка —
+    /// поверх всех.
+    pub fn insert_layer(&mut self, index: usize, layer: Layer) {
+        let index = index.min(self.layers.len());
+        self.layers.insert(index, layer);
     }
 
     /// Удаляет слой с данным индексом.

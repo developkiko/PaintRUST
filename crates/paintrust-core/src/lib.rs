@@ -19,7 +19,7 @@ pub use blend::{BlendMode, BlendOp, CompositionOp};
 pub use color::ColorBgra;
 pub use document::{Document, Layer};
 pub use geometry::RectInt;
-pub use history::{History, Memento, Restore};
+pub use history::{History, LayerProperties, Memento};
 pub use surface::{Mask, Surface, SurfaceBgra};
 
 /// Ошибка в аргументах функции работы с цветом.
