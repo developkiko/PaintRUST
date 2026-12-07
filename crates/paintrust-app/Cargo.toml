@@ -1,0 +1,20 @@
+[package]
+name = "paintrust-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Графическое приложение PaintRUST"
+
+[[bin]]
+name = "PaintRUST"
+path = "src/main.rs"
+
+[dependencies]
+paintrust-core = { path = "../paintrust-core" }
+paintrust-formats = { path = "../paintrust-formats" }
+eframe = "0.38"
+egui = "0.38"
+rfd = "0.18"
+
+[lints]
+workspace = true

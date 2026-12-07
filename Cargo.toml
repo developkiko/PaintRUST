@@ -1,6 +1,11 @@
 [workspace]
 resolver = "3"
-members = ["crates/paintrust-core"]
+members = [
+    "crates/paintrust-core",
+    "crates/paintrust-formats",
+    "crates/paintrust-app",
+]
+
 # Крейты-мосты rust-anything в verify/units собирает сам rust-anything.
 exclude = ["verify"]
 

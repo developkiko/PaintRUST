@@ -1,0 +1,20 @@
+[package]
+name = "paintrust-formats"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Открытие и сохранение изображений: PNG, JPEG, BMP, GIF, TIFF, WebP, PDN"
+
+[dependencies]
+paintrust-core = { path = "../paintrust-core" }
+image = { version = "0.25", default-features = false, features = [
+    "png",
+    "jpeg",
+    "bmp",
+    "gif",
+    "tiff",
+    "webp",
+] }
+
+[lints]
+workspace = true
