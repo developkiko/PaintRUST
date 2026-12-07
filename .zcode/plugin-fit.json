@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "createdAt": "2026-12-07T07:26:14.579Z",
-  "updatedAt": "2026-12-07T07:32:58.746Z",
+  "updatedAt": "2026-12-07T10:57:19.635Z",
   "tool": "plugin-fit (см. ~/.agents/skills/plugin-fit/SKILL.md)",
   "root": "D:/WORK/1---ИДЕИ/PaintRUST",
   "managed": [
@@ -182,6 +182,13 @@
       "signals": []
     },
     {
+      "id": "commit-commands@claude-plugins-official",
+      "why": "проект — git-репозиторий",
+      "signals": [
+        "has:git"
+      ]
+    },
+    {
       "id": "git-master@claude-plugin-marketplace",
       "why": "включён вручную (--enable)",
       "signals": []
@@ -224,7 +231,22 @@
       "signals": []
     }
   ],
-  "disabledGlobally": [],
+  "disabledGlobally": [
+    {
+      "id": "web-design@pleaseai",
+      "why": "веб-фронтенд",
+      "signals": [
+        "dep:webpack"
+      ]
+    },
+    {
+      "id": "modern-web-guidance@pleaseai",
+      "why": "веб-фронтенд",
+      "signals": [
+        "dep:webpack"
+      ]
+    }
+  ],
   "overrides": {
     "enable": [
       "rust-anything@rust-anything",
@@ -235,16 +257,46 @@
       "microsoft-docs@claude-plugins-official"
     ],
     "disable": [
-      "plugin-master@claude-plugin-marketplace"
+      "plugin-master@claude-plugin-marketplace",
+      "browser-use@zcode-plugins-official",
+      "chrome-devtools-mcp@claude-plugins-official",
+      "claude-github-tools@buildwithclaude",
+      "deployment-engineer@cc-marketplace",
+      "design@zcode-plugins-official",
+      "frontend-design@claude-plugins-official",
+      "frontend-developer@cc-marketplace",
+      "desktop-app-dev@cc-marketplace",
+      "dotnet-contribution@claude-code-workflows",
+      "frontend-mobile-development@claude-code-workflows",
+      "mobile-app-builder@cc-marketplace",
+      "javascript-typescript@claude-code-workflows",
+      "typescript-lsp@claude-plugins-official"
     ]
   },
   "signals": {
-    "deps": 0,
+    "deps": 96,
     "env": [],
-    "remotes": [],
-    "ci": [],
-    "extensions": [],
-    "fileCount": 0,
+    "remotes": [
+      "github.com"
+    ],
+    "ci": [
+      "ci:github-actions"
+    ],
+    "extensions": [
+      ".png×957",
+      ".cs×693",
+      ".rs×379",
+      ".js×329",
+      ".md×110",
+      ".txt×89",
+      ".json×69",
+      ".bin×64",
+      ".resx×57",
+      ".cur×45",
+      ".ttf×29",
+      ".csproj×27"
+    ],
+    "fileCount": 3186,
     "truncated": false
   }
 }

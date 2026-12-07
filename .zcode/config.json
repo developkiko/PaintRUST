@@ -36,7 +36,7 @@
       "code-simplifier@claude-plugins-official": false,
       "codebase-cleanup@claude-code-workflows": false,
       "codebase-documenter@cc-marketplace": false,
-      "commit-commands@claude-plugins-official": false,
+      "commit-commands@claude-plugins-official": true,
       "computer-use@zcode-plugins-official": false,
       "content-marketing@claude-code-workflows": false,
       "context-management@claude-code-workflows": false,
@@ -167,6 +167,7 @@
       "windows-path-master@claude-plugin-marketplace": true,
       "workflow-optimizer@cc-marketplace": false,
       "workflow@claude-community": false,
+      "zcode-cua@zcode-plugins-official": false,
       "zcode-guide@zcode-plugins-official": true,
       "zcode-mcp-app-dev@zcode-plugins-official": false
     }
