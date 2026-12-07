@@ -1,0 +1,18 @@
+[workspace]
+resolver = "3"
+members = ["crates/paintrust-core"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.100"
+
+[workspace.dependencies]
+bytemuck = { version = "1.25", features = ["derive"] }
+
+[workspace.lints.rust]
+# Ядро пишется без unsafe; там, где он понадобится, разрешение выдаётся точечно.
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }

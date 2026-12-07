@@ -1,0 +1,12 @@
+[package]
+name = "paintrust-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Ядро PaintRUST: пиксели, поверхности, геометрия, наложение"
+
+[dependencies]
+bytemuck.workspace = true
+
+[lints]
+workspace = true
