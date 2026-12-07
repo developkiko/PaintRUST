@@ -25,10 +25,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Версия берётся из rust-toolchain.toml.
-      - uses: dtolnay/rust-toolchain@1.100.1
-        with:
-          components: rustfmt, clippy
+      # Версия и компоненты берутся из rust-toolchain.toml: rustup ставит их сам.
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install
+          rustc --version
+          cargo clippy --version
+          cargo fmt --version
 
       - uses: Swatinem/rust-cache@v2
 
